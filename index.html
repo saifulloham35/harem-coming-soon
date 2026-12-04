@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Harem Tour & Travel — Segera hadir">
+  <title>Launching Soon — Harem Tour & Travel</title>
+  <style>
+    :root {
+      --white: #fff;
+      --footer: #18182a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--white);
+      background: #151a2b;
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hero {
+      min-height: 720px;
+      display: grid;
+      place-items: center;
+      padding: 80px 24px;
+      text-align: center;
+      background:
+        linear-gradient(rgba(8, 12, 28, 0.58), rgba(8, 12, 28, 0.58)),
+        url("https://images.unsplash.com/photo-1551887373-6edba6c5c14b?auto=format&fit=crop&w=1800&q=90") center/cover no-repeat;
+    }
+
+    .hero-content { width: 100%; max-width: 760px; }
+
+    .hero-label {
+      margin: 0 0 34px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(58px, 8vw, 94px);
+      font-weight: 400;
+      line-height: 0.93;
+      letter-spacing: -4px;
+    }
+
+    .brand {
+      margin: 92px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .about {
+      min-height: 530px;
+      display: grid;
+      place-items: center;
+      padding: 70px 24px;
+      text-align: center;
+      background: #151a2b;
+    }
+
+    .about-inner { max-width: 770px; }
+
+    .section-label {
+      margin: 0 0 36px;
+      color: #c1c2c9;
+      font-size: 14px;
+    }
+
+    .about-text {
+      max-width: 700px;
+      margin: 0 auto 48px;
+      font-size: clamp(23px, 3vw, 34px);
+      font-weight: 500;
+      line-height: 1.32;
+    }
+
+    .contact-button {
+      display: inline-block;
+      padding: 18px 26px;
+      border-radius: 10px;
+      color: #262b3d;
+      background: #f5f5f5;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .contact-button:hover {
+      transform: translateY(-3px);
+      background: #fff;
+    }
+
+    .destination {
+      min-height: 280px;
+      display: flex;
+      align-items: flex-start;
+      padding: 56px 5%;
+      background:
+        linear-gradient(rgba(15, 14, 22, 0.55), rgba(15, 14, 22, 0.55)),
+        url("https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1800&q=90") center 58%/cover no-repeat;
+    }
+
+    .destination strong {
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      padding: 40px 5% 48px;
+      background: var(--footer);
+    }
+
+    .footer-heading {
+      margin: 0 0 28px;
+      color: #aaaab3;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .footer p { margin: 0; font-size: 16px; }
+
+    .footer a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .hero { min-height: 620px; }
+
+      h1 {
+        font-size: 58px;
+        letter-spacing: -3px;
+      }
+
+      .hero-label { font-size: 16px; }
+      .brand { margin-top: 70px; font-size: 16px; }
+      .about { min-height: 580px; }
+      .about-text { font-size: 23px; }
+
+      .destination {
+        min-height: 230px;
+        padding: 42px 24px;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        gap: 34px;
+        padding: 38px 24px 44px;
+      }
+
+      .footer-heading { margin-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-label">MARHABA</p>
+      <h1>Launching<br>Soon!</h1>
+      <p class="brand">HAREM TOUR &amp; TRAVEL</p>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-inner">
+      <p class="section-label">SIAPA KITA</p>
+      <p class="about-text">
+        Harem Group adalah penyedia layanan<br>
+        Jasa Perjalanan Internasional Dan<br>
+        Ibadah. Melayani dengan sepenuh hati,<br>
+        kami berkomitmen menghadirkan<br>
+        pengalaman perjalanan yang nyaman,<br>
+        aman, dan profesional.
+      </p>
+      <a class="contact-button" href="https://instagram.com/haremtour" target="_blank" rel="noopener noreferrer">
+        Follow Akun IG @haremtour
+      </a>
+    </div>
+  </section>
+
+  <section class="destination">
+    <strong>Harem Tour &amp; Travel</strong>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <p class="footer-heading">Kontak Kami</p>
+      <p><a href="tel:+62000000000">(62) 00 0000 0000</a></p>
+    </div>
+    <div>
+      <p class="footer-heading">Lokasi</p>
+      <p>Indonesia</p>
+    </div>
+    <div>
+      <p class="footer-heading">Follow IG</p>
+      <p><a href="https://instagram.com/haremtour" target="_blank" rel="noopener noreferrer">@haremtour</a></p>
+    </div>
+  </footer>
+</body>
+</html>
