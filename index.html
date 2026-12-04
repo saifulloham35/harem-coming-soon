@@ -4,89 +4,119 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Harem Tour & Travel — Segera hadir">
-  <title>Launching Soon — Harem Tour & Travel</title>
+  <meta name="theme-color" content="#151a2b">
+  <title>Launching Soon — Harem Tour &amp; Travel</title>
   <style>
     :root {
+      color-scheme: dark;
       --white: #fff;
+      --muted: #c1c2c9;
       --footer: #18182a;
+      --page: #151a2b;
+      --content-width: 1100px;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
+      min-width: 320px;
       margin: 0;
       color: var(--white);
-      background: #151a2b;
+      background: var(--page);
       font-family: Arial, Helvetica, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
+    img { max-width: 100%; }
+
     .hero {
-      min-height: 720px;
+      min-height: min(100svh, 900px);
+      min-height: min(100vh, 900px);
       display: grid;
       place-items: center;
-      padding: 80px 24px;
+      padding: clamp(64px, 10vh, 100px) 24px;
       text-align: center;
       background:
         linear-gradient(rgba(8, 12, 28, 0.58), rgba(8, 12, 28, 0.58)),
         url("https://images.unsplash.com/photo-1551887373-6edba6c5c14b?auto=format&fit=crop&w=1800&q=90") center/cover no-repeat;
     }
 
-    .hero-content { width: 100%; max-width: 760px; }
+    .hero-content {
+      width: min(100%, 760px);
+      margin: auto;
+    }
+
+    .hero-label,
+    .section-label,
+    .footer-heading {
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
 
     .hero-label {
-      margin: 0 0 34px;
-      font-size: 18px;
+      margin: 0 0 clamp(22px, 4vw, 34px);
+      font-size: clamp(15px, 2vw, 18px);
       font-weight: 500;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(58px, 8vw, 94px);
+      font-size: clamp(3.5rem, 11vw, 6.25rem);
       font-weight: 400;
-      line-height: 0.93;
-      letter-spacing: -4px;
+      line-height: 0.98;
+      letter-spacing: clamp(-4px, -0.5vw, -2px);
     }
 
     .brand {
-      margin: 92px 0 0;
-      font-size: 20px;
+      margin: clamp(48px, 10vh, 92px) 0 0;
+      font-size: clamp(15px, 2.4vw, 20px);
       font-weight: 700;
     }
 
     .about {
-      min-height: 530px;
       display: grid;
       place-items: center;
-      padding: 70px 24px;
+      min-height: 530px;
+      padding: clamp(64px, 9vw, 100px) 24px;
       text-align: center;
-      background: #151a2b;
+      background: var(--page);
     }
 
-    .about-inner { max-width: 770px; }
+    .about-inner {
+      width: min(100%, 770px);
+      margin: auto;
+    }
 
     .section-label {
-      margin: 0 0 36px;
-      color: #c1c2c9;
+      margin: 0 0 clamp(24px, 4vw, 36px);
+      color: var(--muted);
       font-size: 14px;
     }
 
     .about-text {
       max-width: 700px;
-      margin: 0 auto 48px;
-      font-size: clamp(23px, 3vw, 34px);
+      margin: 0 auto clamp(36px, 6vw, 48px);
+      font-size: clamp(1.3rem, 4vw, 2.125rem);
       font-weight: 500;
-      line-height: 1.32;
+      line-height: 1.4;
+      text-wrap: pretty;
     }
 
     .contact-button {
-      display: inline-block;
-      padding: 18px 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 100%;
+      min-height: 56px;
+      padding: 14px 24px;
       border-radius: 10px;
       color: #262b3d;
       background: #f5f5f5;
-      font-size: 14px;
+      font-size: clamp(14px, 2.5vw, 16px);
       font-weight: 700;
+      text-align: center;
       text-decoration: none;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
       transition: transform 180ms ease, background 180ms ease;
@@ -97,37 +127,51 @@
       background: #fff;
     }
 
+    .contact-button:focus-visible,
+    .footer a:focus-visible {
+      outline: 3px solid #aeb9ff;
+      outline-offset: 4px;
+    }
+
     .destination {
-      min-height: 280px;
+      min-height: clamp(230px, 35vw, 360px);
       display: flex;
       align-items: flex-start;
-      padding: 56px 5%;
+      padding: clamp(32px, 5vw, 56px) max(24px, calc((100% - var(--content-width)) / 2));
       background:
         linear-gradient(rgba(15, 14, 22, 0.55), rgba(15, 14, 22, 0.55)),
         url("https://upload.wikimedia.org/wikipedia/commons/6/66/Masjid_al-Haram_2022.jpg") center 58%/cover no-repeat;
     }
 
     .destination strong {
-      font-size: 20px;
+      font-size: clamp(17px, 2.5vw, 20px);
       text-transform: uppercase;
     }
 
     .footer {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
-      padding: 40px 5% 48px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      max-width: calc(var(--content-width) + 48px);
+      margin: 0 auto;
+      padding: 40px 24px 48px;
       background: var(--footer);
     }
 
+    .footer-wrap { background: var(--footer); }
+
     .footer-heading {
-      margin: 0 0 28px;
+      margin: 0 0 20px;
       color: #aaaab3;
       font-size: 12px;
-      text-transform: uppercase;
     }
 
-    .footer p { margin: 0; font-size: 16px; }
+    .footer p {
+      margin: 0;
+      font-size: clamp(15px, 2vw, 18px);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
 
     .footer a {
       color: var(--white);
@@ -137,61 +181,100 @@
     .footer a:hover { text-decoration: underline; }
 
     @media (max-width: 700px) {
-      .hero { min-height: 620px; }
-      h1 { font-size: 58px; letter-spacing: -3px; }
-      .hero-label { font-size: 16px; }
-      .brand { margin-top: 70px; font-size: 16px; }
-      .about { min-height: 580px; }
-      .about-text { font-size: 23px; }
-      .destination { min-height: 230px; padding: 42px 24px; }
-      .footer { grid-template-columns: 1fr; gap: 34px; padding: 38px 24px 44px; }
-      .footer-heading { margin-bottom: 12px; }
+      .hero {
+        min-height: 78svh;
+        min-height: 78vh;
+        padding: 72px 20px;
+      }
+
+      h1 { font-size: clamp(3.2rem, 15vw, 5rem); }
+
+      .brand { margin-top: 54px; }
+
+      .about {
+        min-height: auto;
+        padding: 72px 22px 80px;
+      }
+
+      .about-text { max-width: 560px; }
+
+      .destination {
+        min-height: 240px;
+        padding: 32px 22px;
+        background-position: center;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 36px 22px 42px;
+      }
+
+      .footer-heading { margin-bottom: 8px; }
+    }
+
+    @media (max-width: 380px) {
+      .hero { padding-inline: 16px; }
+      .about { padding-inline: 18px; }
+      .contact-button { width: 100%; padding-inline: 12px; }
+      .destination, .footer { padding-inline: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   </style>
 </head>
 <body>
-  <section class="hero">
-    <div class="hero-content">
-      <p class="hero-label">MARHABA</p>
-      <h1>Launching<br>Soon!</h1>
-      <p class="brand">HAREM TOUR &amp; TRAVEL</p>
-    </div>
-  </section>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content">
+        <p class="hero-label">MARHABA</p>
+        <h1 id="page-title">Launching<br>Soon!</h1>
+        <p class="brand">HAREM TOUR &amp; TRAVEL</p>
+      </div>
+    </section>
 
-  <section class="about">
-    <div class="about-inner">
-      <p class="section-label">SIAPA KITA</p>
-      <p class="about-text">
-        Harem Group adalah penyedia layanan<br>
-        Jasa Perjalanan Internasional Dan<br>
-        Ibadah. Melayani dengan sepenuh hati,<br>
-        kami berkomitmen menghadirkan<br>
-        pengalaman perjalanan yang nyaman,<br>
-        aman, dan profesional.
-      </p>
-      <a class="contact-button" href="https://instagram.com/haremtour" target="_blank" rel="noopener noreferrer">
-        Follow Akun IG @haremtour
-      </a>
-    </div>
-  </section>
+    <section class="about" aria-labelledby="about-title">
+      <div class="about-inner">
+        <p class="section-label" id="about-title">SIAPA KITA</p>
+        <p class="about-text">
+          Harem Group adalah penyedia layanan jasa perjalanan internasional dan ibadah.
+          Melayani dengan sepenuh hati, kami berkomitmen menghadirkan pengalaman
+          perjalanan yang nyaman, aman, dan profesional.
+        </p>
+        <a class="contact-button" href="https://instagram.com/haremtour" target="_blank" rel="noopener noreferrer">
+          Follow Akun IG @haremtour
+        </a>
+      </div>
+    </section>
 
-  <section class="destination">
-    <strong>Harem Tour &amp; Travel</strong>
-  </section>
+    <section class="destination" aria-label="Harem Tour & Travel">
+      <strong>Harem Tour &amp; Travel</strong>
+    </section>
+  </main>
 
-  <footer class="footer">
-    <div>
-      <p class="footer-heading">Kontak Kami</p>
-      <p><a href="tel:+62000000000">(62) 00 0000 0000</a></p>
-    </div>
-    <div>
-      <p class="footer-heading">Lokasi</p>
-      <p>Indonesia</p>
-    </div>
-    <div>
-      <p class="footer-heading">Follow IG</p>
-      <p><a href="https://instagram.com/haremtour" target="_blank" rel="noopener noreferrer">@haremtour</a></p>
-    </div>
-  </footer>
+  <div class="footer-wrap">
+    <footer class="footer">
+      <div>
+        <p class="footer-heading">Kontak Kami</p>
+        <p><a href="tel:+62000000000">(62) 00 0000 0000</a></p>
+      </div>
+      <div>
+        <p class="footer-heading">Lokasi</p>
+        <p>Indonesia</p>
+      </div>
+      <div>
+        <p class="footer-heading">Follow IG</p>
+        <p><a href="https://instagram.com/haremtour" target="_blank" rel="noopener noreferrer">@haremtour</a></p>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>
